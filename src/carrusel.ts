@@ -8,7 +8,10 @@ const HABS = ['214', '215', '216', '217', '218', '219', '220', '221', '222', '22
 const CON_PRES = ['215', '216', '217', '218', '219', '220', '221', '222'];
 const BASE_PF = 'https://alejagoguti-cpu.github.io/planosfinales/assets/planos/';
 type Lam = { h: string; f: string; t: string; pdf: string };
-export type SetPlanos = 'arq' | 'agua' | 'san';
+export type SetPlanos = 'arq' | 'agua' | 'san' | 'rci' | 'ele';
+const BASE_RED = 'planos/pdf/';
+const CON_CORTES = ['214', '215', '216', '217', '218', '219', '220', '221'];
+const HABS_RCI = HABS.filter((h) => h !== '224'); // 224 no tiene red contra incendios
 const SETS: Record<SetPlanos, { nombre: string; color: string; lam: Lam[] }> = {
   arq: { nombre: 'Arquitectónico', color: '#D5BE91', lam: HABS.flatMap((h) => {
     const pdf = BASE_PF + `arquitectonico/HLF-${h}-arquitectonico.pdf`;
@@ -18,6 +21,12 @@ const SETS: Record<SetPlanos, { nombre: string; color: string; lam: Lam[] }> = {
   }) },
   agua: { nombre: 'Agua fría y caliente', color: '#3d8bff', lam: HABS.map((h) => ({ h, f: `agu-${h}-1`, t: 'Red de agua fría y caliente · planta, axonometría y detalles', pdf: BASE_PF + `agua/HLF-${h}-agua.pdf` })) },
   san: { nombre: 'Desagües', color: '#c08a52', lam: HABS.map((h) => ({ h, f: `san-${h}-1`, t: 'Red sanitaria (desagües) · planta, axonometría y detalles', pdf: BASE_PF + `desagues/HLF-${h}-desagues.pdf` })) },
+  rci: { nombre: 'Red contra incendio', color: '#ff7a2f', lam: HABS_RCI.map((h) => ({ h, f: `rci-${h}-1`, t: 'Red contra incendio · planta, axonometría y detalles', pdf: BASE_RED + `RCI-${h}.pdf` })) },
+  ele: { nombre: 'Red eléctrica', color: '#2fd0b5', lam: HABS.flatMap((h) => {
+    const l = [{ h, f: `ele-${h}-1`, t: 'Red eléctrica · planta de tubería, planta de símbolos y 3D', pdf: BASE_RED + `ELE-${h}.pdf` }];
+    if (CON_CORTES.includes(h)) l.push({ h, f: `ele-${h}-2`, t: 'Red eléctrica · cortes por muro', pdf: BASE_RED + `ELE-${h}.1.pdf` });
+    return l;
+  }) },
 };
 
 export function iniciarCarrusel(alCambiar?: (s: SetPlanos) => void) {

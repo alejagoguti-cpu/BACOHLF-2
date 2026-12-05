@@ -641,7 +641,7 @@ function frame() {
   iniciarCarrusel((s) => { // el modelo acompaña la especialidad del carrusel
     if (modo !== 'cine') return;
     if (s === 'arq') { setCapas(['Arquitectura', 'Estructura']); gsap.to(S, { cerr: 0, bordes: 0.7, duration: 1 }); }
-    else { setCapas(['Arquitectura', 'Hidrosanitaria']); gsap.to(S, { cerr: 0.92, bordes: 0.2, dist: 60, el: 70, duration: 1.4, ease: 'power3.inOut' }); }
+    else { setCapas(['Arquitectura', s === 'rci' ? 'Red contra incendios' : s === 'ele' ? 'Eléctrica' : 'Hidrosanitaria']); gsap.to(S, { cerr: 0.92, bordes: 0.2, dist: 60, el: 70, duration: 1.4, ease: 'power3.inOut' }); }
   });
   terminarCarga();
   frame();
