@@ -19,8 +19,11 @@ const SETS: Record<SetPlanos, { nombre: string; color: string; lam: Lam[] }> = {
       ? [{ h, f: `arq-${h}-presentacion`, t: 'Planta, sección y 3D', pdf }, { h, f: `arq-${h}-1`, t: 'Planta arquitectónica y amoblamiento', pdf }]
       : [{ h, f: `arq-${h}-1`, t: 'Planta arquitectónica y amoblamiento', pdf }, { h, f: `arq-${h}-2`, t: 'Pisos, enchapes y cielos', pdf }];
   }) },
-  agua: { nombre: 'Agua fría y caliente', color: '#3d8bff', lam: HABS.map((h) => ({ h, f: `agu-${h}-1`, t: 'Red de agua fría y caliente · planta, axonometría y detalles', pdf: BASE_PF + `agua/HLF-${h}-agua.pdf` })) },
-  san: { nombre: 'Desagües', color: '#c08a52', lam: HABS.map((h) => ({ h, f: `san-${h}-1`, t: 'Red sanitaria (desagües) · planta, axonometría y detalles', pdf: BASE_RED + `SAN-${h}.pdf` })) },
+  agua: { nombre: 'Agua fría y caliente', color: '#3d8bff', lam: HABS.map((h) => ({ h, f: `agu-${h}-1`, t: 'Red de agua fría y caliente · planta, axonometría y detalles', pdf: BASE_RED + `AP-${h}.pdf` })) },
+  san: { nombre: 'Desagües', color: '#c08a52', lam: [
+    { h: 'P2', f: 'san-01-1', t: 'Red sanitaria (desagües) · planta general Piso 2, axonometría y convenciones', pdf: BASE_RED + 'SAN-01.pdf' },
+    ...HABS.map((h) => ({ h, f: `san-${h}-1`, t: 'Red sanitaria (desagües) · planta, axonometría y detalles', pdf: BASE_RED + `SAN-${h}.pdf` })),
+  ] },
   rci: { nombre: 'Red contra incendio', color: '#ff7a2f', lam: [
     { h: 'P2', f: 'rci-01-1', t: 'Red contra incendio · planta general Piso 2, axonometría y convenciones', pdf: BASE_RED + 'RCI-01.pdf' },
     ...HABS_RCI.map((h) => ({ h, f: `rci-${h}-1`, t: 'Red contra incendio · planta, axonometría y detalles', pdf: BASE_RED + `RCI-${h}.pdf` })),
