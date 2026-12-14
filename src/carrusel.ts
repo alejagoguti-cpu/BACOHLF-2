@@ -28,11 +28,14 @@ const SETS: Record<SetPlanos, { nombre: string; color: string; lam: Lam[] }> = {
     { h: 'P2', f: 'rci-01-1', t: 'Red contra incendio · planta general Piso 2, axonometría y convenciones', pdf: BASE_RED + 'RCI-01.pdf' },
     ...HABS_RCI.map((h) => ({ h, f: `rci-${h}-1`, t: 'Red contra incendio · planta, axonometría y detalles', pdf: BASE_RED + `RCI-${h}.pdf` })),
   ] },
-  ele: { nombre: 'Red eléctrica', color: '#2fd0b5', lam: HABS.flatMap((h) => {
-    const l = [{ h, f: `ele-${h}-1`, t: 'Red eléctrica · planta de tubería, planta de símbolos y 3D', pdf: BASE_RED + `ELE-${h}.pdf` }];
-    if (CON_CORTES.includes(h)) l.push({ h, f: `ele-${h}-2`, t: 'Red eléctrica · cortes por muro', pdf: BASE_RED + `ELE-${h}.1.pdf` });
-    return l;
-  }) },
+  ele: { nombre: 'Red eléctrica', color: '#2fd0b5', lam: [
+    { h: 'P2', f: 'ele-01-1', t: 'Red eléctrica · planta general Piso 2, axonometría y convenciones', pdf: BASE_RED + 'ELE-01.pdf' },
+    ...HABS.flatMap((h) => {
+      const l = [{ h, f: `ele-${h}-1`, t: 'Red eléctrica · planta de tubería, planta de símbolos y 3D', pdf: BASE_RED + `ELE-${h}.pdf` }];
+      if (CON_CORTES.includes(h)) l.push({ h, f: `ele-${h}-2`, t: 'Red eléctrica · cortes por muro', pdf: BASE_RED + `ELE-${h}.1.pdf` });
+      return l;
+    }),
+  ] },
 };
 
 export function iniciarCarrusel(alCambiar?: (s: SetPlanos) => void) {
