@@ -21,7 +21,10 @@ const SETS: Record<SetPlanos, { nombre: string; color: string; lam: Lam[] }> = {
   }) },
   agua: { nombre: 'Agua fría y caliente', color: '#3d8bff', lam: HABS.map((h) => ({ h, f: `agu-${h}-1`, t: 'Red de agua fría y caliente · planta, axonometría y detalles', pdf: BASE_PF + `agua/HLF-${h}-agua.pdf` })) },
   san: { nombre: 'Desagües', color: '#c08a52', lam: HABS.map((h) => ({ h, f: `san-${h}-1`, t: 'Red sanitaria (desagües) · planta, axonometría y detalles', pdf: BASE_PF + `desagues/HLF-${h}-desagues.pdf` })) },
-  rci: { nombre: 'Red contra incendio', color: '#ff7a2f', lam: HABS_RCI.map((h) => ({ h, f: `rci-${h}-1`, t: 'Red contra incendio · planta, axonometría y detalles', pdf: BASE_RED + `RCI-${h}.pdf` })) },
+  rci: { nombre: 'Red contra incendio', color: '#ff7a2f', lam: [
+    { h: 'P2', f: 'rci-01-1', t: 'Red contra incendio · planta general Piso 2, axonometría y convenciones', pdf: BASE_RED + 'RCI-01.pdf' },
+    ...HABS_RCI.map((h) => ({ h, f: `rci-${h}-1`, t: 'Red contra incendio · planta, axonometría y detalles', pdf: BASE_RED + `RCI-${h}.pdf` })),
+  ] },
   ele: { nombre: 'Red eléctrica', color: '#2fd0b5', lam: HABS.flatMap((h) => {
     const l = [{ h, f: `ele-${h}-1`, t: 'Red eléctrica · planta de tubería, planta de símbolos y 3D', pdf: BASE_RED + `ELE-${h}.pdf` }];
     if (CON_CORTES.includes(h)) l.push({ h, f: `ele-${h}-2`, t: 'Red eléctrica · cortes por muro', pdf: BASE_RED + `ELE-${h}.1.pdf` });
@@ -77,7 +80,7 @@ export function iniciarCarrusel(alCambiar?: (s: SetPlanos) => void) {
     const l = LAM[actual];
     chips.querySelectorAll('button').forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.h === l.h));
     gsap.fromTo(info, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5 });
-    info.innerHTML = `<b>Habitación ${l.h}</b><span>${l.t}</span><span class="num">${String(actual + 1).padStart(2, '0')} / ${LAM.length}</span><a href="${l.pdf}" target="_blank" rel="noopener">PDF ${ico('externo')}</a>`;
+    info.innerHTML = `<b>${l.h === 'P2' ? 'Piso 2 General' : 'Habitación ' + l.h}</b><span>${l.t}</span><span class="num">${String(actual + 1).padStart(2, '0')} / ${LAM.length}</span><a href="${l.pdf}" target="_blank" rel="noopener">PDF ${ico('externo')}</a>`;
   }
   const ir = (i: number) => { actual = (i + LAM.length) % LAM.length; pintar(); reiniciar(); };
   const reiniciar = () => { clearInterval(auto); if (visible) auto = window.setInterval(() => { actual = (actual + 1) % LAM.length; pintar(1.1); }, 3800); };
